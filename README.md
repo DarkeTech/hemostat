@@ -1,15 +1,21 @@
 # blood-guard
 
-A small Blood (blood-lang.org) CLI that screens **untrusted page text and links** before a browsing
-agent acts on them. Built for use with `blood-browser` (pages come back wrapped as "Untrusted page
-data") but works on any text or URL.
+A small [Blood](https://blood-lang.org) CLI that screens **untrusted page text and links** before a
+browsing agent acts on them. Built for use with [blood-browser](https://github.com/context-dot-dev/blood-browser)
+(pages come back wrapped as "Untrusted page data"), but works on any text or URL.
 
-Two checks:
+Written in Blood 0.0.26 as a compact, dependency-free example of the language: derived CLI
+(`@derive(cli.Command)` with a subcommand enum), enums and `match`, `try`/`catch` error handling,
+`Vec`/`str`/`Bytes` basics, `provide` layers in tests, and testable pure functions.
+
+## Usage
 
 ```sh
-blood-browser markdown https://example.com | blood-guard scan    # prompt-injection patterns
-blood-guard scan some-page.md                                    # same, from a file
+blood-browser markdown https://example.com | blood-guard scan   # scan stdin
+blood-guard scan some-page.md                                   # scan a file
+blood-guard scan --counts < page.md                             # one line: verdict hits high medium
 blood-guard url https://good.com@evil.example/login              # URL sanity checks
+blood-guard --help                                              # also: --version
 ```
 
 Exit codes: `0` clean, `1` caution (medium signals / notes), `2` hostile (high signal / blocking issue).
@@ -49,3 +55,9 @@ blood check       # typecheck
 blood lint        # style
 blood build       # -> ./blood_guard  (install: cp blood_guard ~/.local/bin/blood-guard)
 ```
+
+The rules live in `rules()` in `main.blood`; edit, add a test, rerun `blood test && blood build`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
