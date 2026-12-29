@@ -1,4 +1,4 @@
-# blood-guard
+# hemostat
 
 A small [Blood](https://blood-lang.org) CLI that screens **untrusted page text and links** before a
 browsing agent acts on them. Built for use with [blood-browser](https://github.com/context-dot-dev/blood-browser)
@@ -11,11 +11,11 @@ Written in Blood 0.0.26 as a compact, dependency-free example of the language: d
 ## Usage
 
 ```sh
-blood-browser markdown https://example.com | blood-guard scan   # scan stdin
-blood-guard scan some-page.md                                   # scan a file
-blood-guard scan --counts < page.md                             # one line: verdict hits high medium
-blood-guard url https://good.com@evil.example/login              # URL sanity checks
-blood-guard --help                                              # also: --version
+blood-browser markdown https://example.com | hemostat scan   # scan stdin
+hemostat scan some-page.md                                   # scan a file
+hemostat scan --counts < page.md                             # one line: verdict hits high medium
+hemostat url https://good.com@evil.example/login              # URL sanity checks
+hemostat --help                                              # also: --version
 ```
 
 Exit codes: `0` clean, `1` caution (medium signals / notes), `2` hostile (high signal / blocking issue).
@@ -49,11 +49,11 @@ It is a tripwire, not proof: a security article quoting an injection example wil
 Needs the Blood toolchain (`~/.blood/bin/blood`, v0.0.26+) and Clang 16+.
 
 ```sh
-cd ~/tools/blood-guard
+cd ~/tools/hemostat
 blood test        # 9 tests
 blood check       # typecheck
 blood lint        # style
-blood build       # -> ./blood_guard  (install: cp blood_guard ~/.local/bin/blood-guard)
+blood build       # -> ./hemostat  (install: cp hemostat ~/.local/bin/hemostat)
 ```
 
 The rules live in `rules()` in `main.blood`; edit, add a test, rerun `blood test && blood build`.

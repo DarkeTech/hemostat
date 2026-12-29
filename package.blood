@@ -1,5 +1,5 @@
 Package {
-    name: "blood_guard"
-    version: "0.2.0"
-    entry: "blood_guard.main"
+    name: "hemostat"
+    version: "0.3.0"
+    entry: "hemostat.main"
 }
