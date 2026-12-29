@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" width="620" alt="hemostat — screen untrusted text before your agent reads it">
+  </picture>
+</p>
+
 # hemostat
 
 A small [Blood](https://blood-lang.org) CLI that screens **untrusted content before an agent acts on it** —
